@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Speaking Test - Official Practice</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎯</span>
+                    <h1>IELTS Speaking Test</h1>
+                </div>
+                <div class="test-info">
+                    <div class="part-indicator">
+                        <span id="current-part" class="part-text">Preparing</span>
+                    </div>
+                    <div class="timer">
+                        <span id="test-timer" class="timer-text">00:00</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="screen active">
+                <div class="welcome-content">
+                    <div class="welcome-header">
+                        <h2>Welcome to the IELTS Speaking Test</h2>
+                        <p class="subtitle">Professional English Speaking Assessment</p>
+                    </div>
+                    
+                    <div class="test-overview">
+                        <div class="test-parts">
+                            <div class="part-card">
+                                <div class="part-number">1</div>
+                                <h3>Introduction & Interview</h3>
+                                <p>4-5 minutes of questions about yourself and familiar topics</p>
+                            </div>
+                            <div class="part-card">
+                                <div class="part-number">2</div>
+                                <h3>Individual Long Turn</h3>
+                                <p>Speak for 2 minutes about a given topic after 1 minute preparation</p>
+                            </div>
+                            <div class="part-card">
+                                <div class="part-number">3</div>
+                                <h3>Two-way Discussion</h3>
+                                <p>4-5 minutes of abstract questions related to Part 2 topic</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="requirements">
+                        <h3>Before You Begin:</h3>
+                        <ul>
+                            <li>✓ Ensure you have a working microphone</li>
+                            <li>✓ Find a quiet environment</li>
+                            <li>✓ Allow microphone permissions when prompted</li>
+                            <li>✓ The test takes 11-14 minutes to complete</li>
+                        </ul>
+                    </div>
+
+                    <button id="start-test-btn" class="primary-button">
+                        Start Speaking Test
+                    </button>
+                </div>
+            </div>
+
+            <!-- Test Screen -->
+            <div id="test-screen" class="screen">
+                <div class="test-content">
+                    <!-- Connection Status -->
+                    <div class="connection-panel">
+                        <div id="connection-status" class="connection-status disconnected">
+                            <span class="status-dot"></span>
+                            <span id="status-text">Connecting...</span>
+                        </div>
+                        <button id="end-test-btn" class="secondary-button" style="display: none;">
+                            End Test
+                        </button>
+                    </div>
+
+                    <!-- Instructions Panel -->
+                    <div class="instructions-panel">
+                        <div id="instructions-content" class="instructions-content">
+                            <p>Please wait while we connect you to your examiner...</p>
+                        </div>
+                    </div>
+
+                    <!-- Conversation Display -->
+                    <div class="conversation-panel">
+                        <div class="conversation-header">
+                            <h3>Conversation</h3>
+                            <button id="clear-conversation" class="clear-button">Clear</button>
+                        </div>
+                        <div id="conversation-display" class="conversation-display">
+                            <div class="conversation-message system">
+                                <span class="message-role">System</span>
+                                <span class="message-text">Welcome! Your conversation will appear here once the test begins.</span>
+                                <span class="message-time">--:--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Part 2 Topic Card -->
+                    <div id="topic-card" class="topic-card" style="display: none;">
+                        <div class="topic-card-header">
+                            <h3>Topic Card - Part 2</h3>
+                            <div class="preparation-timer">
+                                <span>Preparation Time: </span>
+                                <span id="prep-timer" class="prep-timer">01:00</span>
+                            </div>
+                        </div>
+                        <div id="topic-content" class="topic-content">
+                            <!-- Topic content will be inserted here -->
+                        </div>
+                        <div class="topic-instructions">
+                            <p>You have <strong>1 minute</strong> to think about what you want to say. You can make notes if you wish.</p>
+                            <p>After preparation time, you'll have <strong>up to 2 minutes</strong> to speak about this topic.</p>
+                        </div>
+                    </div>
+
+                    <!-- Audio Controls -->
+                    <div class="audio-controls">
+                        <button id="mute-btn" class="audio-button" disabled>
+                            <span class="button-icon">🎤</span>
+                            <span class="button-text">Mute</span>
+                        </button>
+                        
+                        <div class="audio-level">
+                            <span class="level-label">Audio Level</span>
+                            <div class="level-bar">
+                                <div id="level-indicator" class="level-indicator"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Test Progress -->
+                    <div class="progress-panel">
+                        <div class="progress-info">
+                            <span>Questions Asked: <span id="questions-count">0</span></span>
+                            <span>Part Duration: <span id="part-timer">00:00</span></span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion Screen -->
+            <div id="completion-screen" class="screen">
+                <div class="completion-content">
+                    <div class="completion-header">
+                        <span class="completion-icon">✅</span>
+                        <h2>Test Completed Successfully!</h2>
+                        <p>Thank you for taking the IELTS Speaking Test</p>
+                    </div>
+                    
+                    <div class="test-summary">
+                        <h3>Test Summary</h3>
+                        <div class="summary-stats">
+                            <div class="stat">
+                                <span class="stat-label">Total Duration</span>
+                                <span id="total-duration" class="stat-value">-</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Parts Completed</span>
+                                <span id="parts-completed" class="stat-value">3/3</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Questions Asked</span>
+                                <span id="total-questions" class="stat-value">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="next-steps">
+                        <h3>What's Next?</h3>
+                        <ul>
+                            <li>Your responses have been recorded for evaluation</li>
+                            <li>Results will be available with your other IELTS test results</li>
+                            <li>Continue practicing to improve your speaking skills</li>
+                        </ul>
+                    </div>
+
+                    <button id="new-test-btn" class="primary-button">
+                        Take Another Test
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 IELTS Speaking Test Practice - Powered by Pipecat AI</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Connecting to examiner...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/webrtc-client.js"></script>
+    <script src="js/ielts-app.js"></script>
+</body>
+</html>
